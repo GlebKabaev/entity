@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: bookings
+  datasource:
+    url: jdbc:postgresql://localhost:5432/demo?currentSchema=bookings
+    username: myuser
+    password: mypassword
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:init.sql
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: bookings
